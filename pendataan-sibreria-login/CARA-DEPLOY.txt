@@ -1,0 +1,46 @@
+PENDATAAN RESERVASI SIBRERIA (versi dengan login)
+
+Isi folder ini:
+  index.html, meja-data.js, vercel.json, folder img
+
+CARA MEMASANG DI VERCEL
+1. Buka github.com > New repository. Beri nama huruf kecil, misalnya  pendataan-sibreria  (pilih Private agar lebih aman).
+2. Klik "uploading an existing file", seret SEMUA isi folder ini (bukan file zip-nya), lalu Commit changes.
+3. Buka vercel.com > Add New > Project > pilih repository pendataan-sibreria > Import > Deploy.
+4. Buka link hasilnya (misalnya pendataan-sibreria.vercel.app).
+
+LOGIN PERTAMA KALI
+1. Saat pertama dibuka, muncul "Buat akun admin". Tentukan SENDIRI Nomor ID (3-20 karakter: huruf, angka, titik, strip, garis bawah), nama, dan kata sandi (minimal 8 karakter).
+2. Anda mendapat KODE PEMULIHAN (format SBR-XXXX-XXXX-XXXX). Simpan di tempat aman. Kode ini hanya tampil sekali dan dipakai bila Pemilik lupa kata sandi.
+3. Setelah itu halaman admin selalu meminta Nomor ID dan kata sandi.
+
+FITUR KEAMANAN (bisa diatur di tab Akun)
+- Ganti Nomor ID, nama, dan kata sandi sendiri kapan saja (butuh kata sandi saat ini).
+- Dua peran:
+    Pemilik = akses penuh (voucher/promo, kelola akun, hapus data, pulihkan data).
+    Staf    = kelola reservasi, denah, dan unduh Excel. Tanpa voucher, akun, atau penghapusan.
+- Pemilik bisa menambah akun Staf, mengatur ulang kata sandi mereka, mengubah peran, dan menghapus akun.
+- Percobaan salah berulang mengunci akun sementara (default 5 kali, kunci 5 menit; bisa diubah).
+- Keluar otomatis bila tidak ada aktivitas (default 30 menit; bisa diubah).
+- Kata sandi tidak disimpan sebagai teks asli. Yang tersimpan hanya hash acak (PBKDF2).
+
+BATASAN YANG PERLU DIPAHAMI
+- Login ini berjalan di browser tanpa server. Cukup untuk mencegah orang lain membuka admin di perangkat atau browser yang sama, tetapi BUKAN pengamanan setingkat server. Orang yang mahir teknis dan memegang perangkatnya dapat menembusnya.
+- Akun dan data reservasi tersimpan di browser perangkat yang dipakai. Perangkat lain punya akun dan data sendiri (tidak tersambung). Gunakan satu perangkat utama, dan rutin "Cadangkan (JSON)" di tab Input & Pengaturan.
+- Untuk pengamanan di sisi server, Vercel menyediakan fitur Password Protection di paket berbayar. Cek dokumentasi dan harga terbaru di vercel.com.
+- Jika Pemilik lupa kata sandi DAN kehilangan kode pemulihan, akses hanya bisa dipulihkan dengan menghapus data browser (yang juga menghapus data reservasi di perangkat itu). Karena itu simpan kode pemulihan dan cadangan JSON.
+
+VOUCHER DAN KODE PROMO (tab "Voucher & Promo", khusus Pemilik)
+- Buat kode bebas: persen atau nominal, batas potongan, minimal belanja, kategori tertentu, masa berlaku, kuota, aktif/nonaktif, tampil di website atau tidak.
+- "Buat banyak voucher sekaligus": 1-200 kode unik dengan awalan sendiri (contoh HBD-xxxxx), bisa sekali pakai, unduh daftar CSV atau salin semua kode.
+- Cari dan saring daftar, ubah, nonaktifkan, salin, hapus, atau hapus semua yang sudah berakhir.
+- Terbitkan ke website: klik "Unduh promo-data.js", ganti file promo-data.js di repository WEBSITE (bukan repository ini), Commit. Website memperbarui voucher otomatis.
+- Kuota hanya dicatat di admin. Website tidak punya server sehingga tidak bisa menghentikan pemakaian ganda; admin menandai reservasi yang melebihi kuota.
+
+CARA MEMAKAI PENDATAAN
+1. Pelanggan reservasi lewat website dan mengirim pesan WhatsApp.
+2. Tab "Input & Pengaturan": tempel pesan WhatsApp, klik "Proses pesan". Reservasi telepon bisa lewat "Tambah manual".
+3. Tab "Dashboard", "Reservasi", dan "Denah meja" untuk memantau, mengubah status, dan melihat meja terisi. Bentrok meja ditandai merah.
+4. "Unduh Excel": file .xlsx berisi 6 lembar (Dashboard, Reservasi, Rincian Pesanan, Ringkasan Harian, Pemakaian Meja, Promo) dengan rumus yang hidup.
+
+Jika denah meja website diubah (meja-data.js), salin juga meja-data.js yang sama ke folder ini.
