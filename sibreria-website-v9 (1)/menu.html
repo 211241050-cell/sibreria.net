@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Menu · SIBRERIA Café &amp; Bakery</title>
+<meta name="description" content="Daftar menu SIBRERIA Café & Bakery: kopi, roti, hotdog, cake, dan menu lainnya.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--krim:#FBF4E6;--roti:#F3E3C3;--espresso:#3B2112;--cokelat:#7A4524;--daun:#4F7F27;--paruh:#C9372C;--lembut:#6B5240;--garis:#E3D3B4;--kartu:#fff8ea;--serif:"Fraunces",Georgia,serif;--sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--aksen:var(--cokelat)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:var(--sans);background:var(--krim);color:var(--espresso);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--daun);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;letter-spacing:-.01em}
+header.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,244,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand b{font-family:var(--serif);font-size:1.25rem;color:var(--cokelat)}
+.menu{display:flex;gap:6px;list-style:none}
+.menu a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--lembut)}
+.menu a:hover{background:var(--roti);color:var(--espresso)}
+.menu a.aktif{background:var(--espresso);color:var(--krim)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--garis);border-radius:12px;background:transparent;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--espresso);border-radius:2px;position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+.judul{padding:116px 0 26px}
+.judul h1{font-size:clamp(2.4rem,6vw,4.2rem);color:var(--espresso);margin-bottom:12px}
+.judul p{color:var(--lembut);max-width:62ch}
+.kontrol{position:sticky;top:72px;z-index:40;background:var(--krim);border-bottom:1px solid var(--garis);padding:12px 0}
+.kontrol .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tab{display:flex;gap:8px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:none}
+.tab::-webkit-scrollbar{display:none}
+.tab button{flex:none;border:1.5px solid var(--garis);background:var(--kartu);color:var(--lembut);padding:9px 18px;border-radius:999px;font:700 .95rem var(--sans);cursor:pointer;white-space:nowrap}
+.tab button small{font-weight:600;opacity:.7;margin-left:4px}
+.tab button[aria-selected="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--krim)}
+.cari{flex:0 1 260px;min-width:180px}
+.cari input{width:100%;padding:10px 16px;border-radius:999px;border:1.5px solid var(--garis);background:#fff;font:600 .95rem var(--sans);color:var(--espresso)}
+
+.banner{position:relative;border-radius:26px;overflow:hidden;margin:34px 0 26px;min-height:240px;display:flex;align-items:flex-end;background:var(--espresso)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,18,8,.86),rgba(35,18,8,.1) 70%)}
+.banner div{position:relative;z-index:1;padding:26px 30px;color:#fff}
+.banner h2{font-size:clamp(2rem,5vw,3.2rem)}
+.banner p{color:#F0E2C8;max-width:56ch;margin-top:6px}
+.daftar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:70px;list-style:none}
+.daftar li{background:var(--kartu);border:1px solid var(--garis);border-left:5px solid var(--aksen);border-radius:14px;padding:14px 16px 15px}
+.daftar h3{font-size:1.08rem;margin-bottom:3px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.daftar p{color:var(--lembut);font-size:.92rem}
+.baris{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.harga{flex:none;font:700 .95rem var(--sans);color:var(--aksen);white-space:nowrap}
+.andalan{flex:none;font:700 .72rem var(--sans);background:var(--aksen);color:#fff;border-radius:999px;padding:3px 9px;margin-top:2px}
+.kosong{padding:30px 0 80px;color:var(--lembut);grid-column:1/-1}
+.catatan{padding:0 0 60px;color:var(--lembut);font-size:.93rem}
+.hasil-cari h2{font-size:1.4rem;margin:30px 0 14px}
+footer{background:var(--espresso);color:#E6D6BA;padding:34px 0;text-align:center;font-size:.92rem}
+footer .halal{margin:0 auto 10px}
+footer b{display:block;font-family:var(--serif);color:var(--krim);font-size:1.15rem}
+footer .tugas{margin-top:12px;color:#F2D9A0;font-weight:700}
+@media(max-width:960px){
+ .daftar{grid-template-columns:repeat(2,1fr)}
+ .burger{display:grid}
+ .menu{position:fixed;inset:72px 0 auto 0;background:var(--krim);flex-direction:column;padding:14px 20px 22px;border-bottom:1px solid var(--garis);transform:translateY(-130%);visibility:hidden;transition:transform .3s}
+ .menu.buka{transform:none;visibility:visible}
+ .menu a{padding:14px 16px;font-size:1.05rem}
+ .judul{padding-top:104px}
+ .cari{flex:1 1 100%}
+}
+@media(max-width:560px){.daftar{grid-template-columns:1fr}.banner div{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu{transition:none}}
+
+.halal{display:inline-grid;place-items:center;width:44px;height:44px;flex:none}
+.halal img,.halal svg{width:100%;height:100%;object-fit:contain}
+.halal.besar{width:84px;height:84px;position:absolute;right:2%;bottom:4%;z-index:2;background:#fff;border-radius:50%;box-shadow:0 4px 14px rgba(59,33,18,.18)}
+footer .halal{width:56px;height:56px;background:#fff;border-radius:50%;padding:2px}
+.nav .brand + .halal{margin-right:auto}
+html{scroll-padding-top:200px}
+.filter{flex:1 1 100%;display:flex;gap:12px;flex-wrap:wrap}
+.filter label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;color:var(--lembut)}
+.filter select{padding:8px 14px;border-radius:999px;border:1.5px solid var(--garis);background:#fff;font:600 .92rem var(--sans);color:var(--espresso)}
+.daftar li{padding:0;overflow:hidden;border-left:1px solid var(--garis);border-top:5px solid var(--aksen);display:flex;flex-direction:column}
+.gbr{aspect-ratio:5/3;background:var(--roti);display:grid;place-items:center;overflow:hidden}
+.gbr img{width:100%;height:100%;object-fit:cover}
+.gbr svg{height:92%;width:auto}
+.daftar .isi{padding:12px 16px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+.daftar .isi p{flex:1}
+.daftar .isi .harga{margin-top:6px;font:700 1.05rem var(--sans);color:var(--aksen)}
+.banner .rentang{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700;font-size:.92rem}
+.daftar{grid-template-columns:repeat(2,1fr);gap:0 56px;padding-bottom:70px}
+.daftar li{display:flex;flex-direction:row;align-items:baseline;gap:10px;background:transparent;border:0;border-bottom:1px solid var(--garis);overflow:visible;border-radius:0;padding:13px 2px}
+.daftar .n{font:700 1.08rem var(--serif);color:var(--espresso)}
+.daftar .titik{flex:1;border-bottom:2px dotted var(--garis);transform:translateY(-4px);min-width:16px}
+.daftar .harga{font:700 1.05rem var(--sans);color:var(--aksen);white-space:nowrap;margin:0}
+@media(max-width:760px){.daftar{grid-template-columns:1fr}}
+/* Pesanan */
+.step{display:inline-flex;align-items:center;gap:6px;margin-left:8px;flex:none}
+.step button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--cokelat);background:#fff;color:var(--cokelat);font:700 1.15rem/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s,color .2s,transform .15s}
+.step button:hover{background:var(--cokelat);color:#fff}
+.step button:active{transform:scale(.88)}
+.step b{min-width:20px;text-align:center;font:700 1rem var(--sans)}
+.step:not(.ada) button:first-child,.step:not(.ada) b{display:none}
+.step:not(.ada) button:last-child{background:var(--cokelat);color:#fff}
+.step.pop b{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.5)}}
+@keyframes naikli{from{opacity:0;transform:translateY(14px)}}
+@keyframes masukbanner{from{opacity:0;transform:scale(.97)}}
+.daftar li{animation:naikli .5s both;animation-delay:calc(var(--i,0) * 35ms)}
+.banner{animation:masukbanner .6s both}
+.banner img{animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}}
+.kr-bar{position:fixed;left:50%;bottom:18px;z-index:60;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.34,1.4,.64,1);display:flex;align-items:center;gap:18px;background:var(--espresso);color:var(--krim);padding:10px 12px 10px 24px;border-radius:999px;box-shadow:0 12px 34px rgba(59,33,18,.35);font-weight:700;white-space:nowrap}
+.kr-bar.on{transform:translate(-50%,0)}
+.kr-bar .tombol{padding:11px 22px;font-size:.95rem;display:inline-flex;text-decoration:none;border-radius:999px;background:var(--daun);color:#fff;font-weight:700}
+@media(max-width:560px){.kr-bar{gap:10px;padding-left:16px;font-size:.9rem;width:calc(100% - 24px);justify-content:space-between}.kr-bar .tombol{padding:10px 14px}}
+</style>
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="efek.css">
+<link rel="stylesheet" href="desain.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="menu-buku.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html#beranda" aria-label="SIBRERIA, ke beranda"><img src="img/logo.png" alt="Logo SIBRERIA"><b>SIBRERIA</b></a>
+    <span class="halal" data-halal></span>
+    <nav aria-label="Menu utama">
+      <ul class="menu" id="menu">
+        <li><a href="index.html#beranda">Beranda</a></li>
+        <li><a href="index.html#cerita">Cerita</a></li>
+        <li><a href="index.html#produk" class="aktif">Produk</a></li>
+        <li><a href="index.html#galeri">Galeri</a></li>
+        <li><a href="index.html#reservasi">Reservasi</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap judul">
+    <h1>Buku menu</h1>
+    <p id="ringkas"></p>
+    <div class="promo-strip" id="promoStrip" aria-label="Kode promo aktif"></div>
+  </div>
+  <div class="kontrol">
+    <div class="wrap">
+      <div class="tab" role="tablist" id="tab" aria-label="Kategori menu"></div>
+      <div class="cari"><input type="search" id="cari" placeholder="Cari menu…" aria-label="Cari menu"></div>
+      <button class="btn-filter" id="btnFilter" type="button" aria-expanded="false" aria-controls="filterBox">Filter</button>
+      <div class="filter" id="filterBox">
+        <label>Urutkan harga
+          <select id="urut"><option value="bawaan">Urutan menu</option><option value="tinggi">Tertinggi ke terendah</option><option value="rendah">Terendah ke tertinggi</option></select>
+        </label>
+        <label>Rentang harga
+          <select id="rentang"><option value="semua">Semua harga</option><option value="a">Di bawah Rp20.000</option><option value="b">Rp20.000 – Rp35.000</option><option value="c">Di atas Rp35.000</option></select>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="isi"></div>
+  <div class="wrap catatan">Harga dan ketersediaan menu dapat berbeda. Pesan langsung melalui kontak SIBRERIA.</div>
+</main>
+
+<div class="kr-bar" id="krBar" role="status"><span><b data-kr-jumlah>0</b> item · <b data-kr-total>Rp0</b></span><a class="tombol" href="reservasi.html">Lanjut reservasi</a></div>
+<footer>
+  <div class="wrap">
+    <b>SIBRERIA Café &amp; Bakery</b>Taste, Relax, Enjoy.
+    <div class="tugas">© 2026 SIBRERIA. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="menu-data.js"></script>
+<script src="promo-data.js"></script>
+<script src="promo.js"></script>
+<script src="keranjang.js"></script>
+<script src="halal.js"></script>
+<script>
+const kurang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tab = document.getElementById("tab"), isi = document.getElementById("isi"), cari = document.getElementById("cari");
+const urut = document.getElementById("urut"), rentang = document.getElementById("rentang");
+let aktif = (location.hash.slice(1) in MENU) ? location.hash.slice(1) : "kopi";
+const total = URUT.reduce((n, k) => n + SEMUA[k].length, 0);
+document.getElementById("ringkas").textContent = `Buka halaman sesuai kategori. ${URUT.length} kategori, total ${total} menu. Urutkan menurut harga atau cari menu favoritmu.`;
+tab.innerHTML = URUT.map(k => `<button type="button" role="tab" data-k="${k}" style="--aksen:${MENU[k].warna}" aria-selected="false">${MENU[k].judul}<small>${SEMUA[k].length}</small></button>`).join("");
+/* promo aktif */
+document.getElementById("promoStrip").innerHTML = PromoKit.publik().map(p => `<button type="button" data-kode="${esc(p.kode)}" title="Klik untuk menyalin"><b>${esc(p.kode)}</b><span>${esc(p.ket)}</span></button>`).join("");
+document.getElementById("promoStrip").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.kode, ok = () => { const s = b.querySelector("b"); s.textContent = "Tersalin ✓"; setTimeout(() => s.textContent = k, 1600); };
+  (navigator.clipboard ? navigator.clipboard.writeText(k).then(ok) : Promise.reject()).catch(() => prompt("Salin kode ini:", k)); });
+
+const item = (m, i, tag) => `<li class="m-row" data-n="${esc(m.nama)}" style="--aksen:${MENU[m.kat].warna};--i:${Math.min(i, 14)}"><div class="m-isi"><div class="m-atas">${tag ? `<span class="m-kat">${esc(MENU[m.kat].judul)}</span>` : ""}<span class="n">${esc(m.nama)}</span>${m.andalan ? '<span class="m-and">★ Andalan</span>' : ""}<span class="titik" aria-hidden="true"></span><span class="harga">${rp(m.h)}</span></div><p class="ket">${esc(m.desk)}</p></div>${KR.step(m.nama)}</li>`;
+function olah(list){
+  const r = rentang.value; let h = list.filter(m => r === "a" ? m.h < 20000 : r === "b" ? (m.h >= 20000 && m.h <= 35000) : r === "c" ? m.h > 35000 : true);
+  if (urut.value === "tinggi") h = [...h].sort((x, y) => y.h - x.h); if (urut.value === "rendah") h = [...h].sort((x, y) => x.h - y.h); return h;
+}
+function render(animasi){
+  const q = cari.value.trim().toLowerCase();
+  if (q){
+    const hasil = URUT.flatMap(k => olah(SEMUA[k].filter(m => (m.nama + " " + m.desk).toLowerCase().includes(q))));
+    isi.innerHTML = `<div class="buku" style="--aksen:#7A4524"><div class="hal kiri"><div class="kiri-isi"><div class="kiri-teks"><span class="no-hal">PENCARIAN</span><h2 class="cari-judul">“${esc(q)}”</h2><p class="ket">${hasil.length} menu ditemukan di semua halaman.</p></div></div></div><div class="hal kanan${animasi ? " masuk" : ""}">${hasil.length ? `<ul class="m-daftar">${hasil.map((m, i) => item(m, i, true)).join("")}</ul>` : `<p class="kosong-m">Tidak ada menu dengan kata itu. Coba kata lain atau ubah rentang harga.</p>`}</div></div>`;
+    return;
+  }
+  const c = MENU[aktif], all = SEMUA[aktif], hs = all.map(m => m.h), list = olah(all), no = String(URUT.indexOf(aktif) + 1).padStart(2, "0");
+  isi.innerHTML = `<div class="buku" style="--aksen:${c.warna}"><div class="hal kiri"><div class="kiri-isi"><div class="kiri-teks"><span class="no-hal">HALAMAN ${no}</span><h2>${c.judul}</h2><p class="ket">${c.ket}</p></div><figure class="polaroid"><i></i><img src="${c.foto}" alt="Foto ${c.judul} SIBRERIA" style="object-position:${c.pos}"><figcaption>${all.length} pilihan</figcaption><div class="stempel"><small>MULAI</small><b>${rp(Math.min(...hs))}</b></div></figure></div></div><div class="hal kanan${animasi ? " masuk" : ""}">${list.length ? `<ul class="m-daftar">${list.map((m, i) => item(m, i)).join("")}</ul>` : `<p class="kosong-m">Tidak ada menu di rentang harga ini. Pilih rentang lain.</p>`}</div></div>`;
+}
+function tandaiTab(){ const q = cari.value.trim(); tab.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", !q && b.dataset.k === aktif)); }
+const ioRows = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("m"); ioRows.unobserve(e.target); } }), {rootMargin: "0px 0px -5% 0px"});
+const posisi = () => { const m = {}; isi.querySelectorAll(".m-row").forEach(li => m[li.dataset.n] = li.getBoundingClientRect()); return m; };
+function masuk(lama){
+  isi.querySelectorAll(".m-row").forEach(li => {
+    if (!lama){ ioRows.observe(li); return; }
+    li.classList.add("m"); const o = lama[li.dataset.n];
+    if (o){ const r = li.getBoundingClientRect(), dx = o.left - r.left, dy = o.top - r.top; if (dx || dy) li.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: "none"}], {duration: 700, easing: "cubic-bezier(.2,.8,.2,1)"}); }
+    else li.animate([{opacity: 0, transform: "scale(.9)"}, {opacity: 1, transform: "none"}], {duration: 450, easing: "ease-out"});
+  });
+}
+let tg;
+function tampil(opsi = {}){
+  tandaiTab();
+  const ada = isi.querySelector(".buku");
+  if (opsi.kategori && !kurang && ada){
+    clearTimeout(tg); ada.classList.add("balik");
+    tg = setTimeout(() => { render(true); masuk(null); }, 380); return;
+  }
+  const lama = (!kurang && ada && !cari.value.trim()) ? posisi() : null;
+  render(false); masuk(lama);
+}
+tab.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; aktif = b.dataset.k; cari.value = ""; history.replaceState(null, "", "#" + aktif); tampil({kategori: true}); b.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"}); window.scrollTo({top: document.querySelector(".kontrol").offsetTop - 72, behavior: "smooth"}); });
+[cari, urut, rentang].forEach(el => el.addEventListener("input", () => tampil()));
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h in MENU){ aktif = h; cari.value = ""; tampil({kategori: true}); } });
+tampil();
+document.getElementById("btnFilter").addEventListener("click", e => { const k = document.querySelector(".kontrol"), b = k.classList.toggle("buka"); e.currentTarget.setAttribute("aria-expanded", b); });
+document.addEventListener("kr", () => document.getElementById("krBar").classList.toggle("on", KR.jumlah() > 0));
+KR.segar();
+</script>
+<script src="footer.js"></script>
+<script src="anim.js"></script>
+<script src="efek.js"></script>
+</body>
+</html>

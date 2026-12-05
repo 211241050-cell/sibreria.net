@@ -1,0 +1,76 @@
+.btn-filter{display:none;align-items:center;gap:6px;border:1.5px solid var(--garis);background:#fff;border-radius:999px;padding:10px 20px;font:700 .92rem var(--sans);color:var(--espresso);cursor:pointer}
+.btn-filter[aria-expanded="true"]{background:var(--espresso);color:var(--krim);border-color:var(--espresso)}
+/* ===== Tampilan ponsel dan tablet ===== */
+@media (max-width:960px),(pointer:coarse){
+  body{background-attachment:scroll}
+  body::after{display:none}
+}
+@media (max-width:960px){
+  section{padding:76px 0}
+  h2{font-size:clamp(2rem,8vw,2.6rem)}
+  /* Produk: geser samping */
+  .hs:not(.aktif) .hs-jalur{width:100%;margin:22px 0 0}
+  .hs:not(.aktif) .produk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 20px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .hs:not(.aktif) .produk::-webkit-scrollbar{display:none}
+  .hs:not(.aktif) .kartu{flex:0 0 min(78vw,330px);scroll-snap-align:center;padding:12px 12px 20px}
+  .hs:not(.aktif) .kartu .foto{aspect-ratio:4/3}
+  .hs:not(.aktif) .hs-progres{display:block;width:min(1120px,100% - 40px);margin:0 auto 6px}
+  /* Cerita: kamera logo dengan tombol pilihan */
+  .lensa-grid{display:block;margin-top:24px}
+  .lensa-kolom{position:static;background:none;padding:0}
+  .lensa{width:min(270px,70vw);margin:0 auto}
+  .lensa-ket{display:none}
+  .lc-chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lc-chips::-webkit-scrollbar{display:none}
+  .lc-chips button{flex:none;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#E6D6BA;border-radius:999px;padding:8px 16px;font:700 .92rem var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+  .lc-chips button.on{background:#F2D9A0;border-color:#F2D9A0;color:#3B2112}
+  .lc{display:none;min-height:0;opacity:1;transform:none;padding:8px 0 4px}
+  .lc.aktif{display:block;animation:lcmasuk .5s both}
+  @keyframes lcmasuk{from{opacity:0;transform:translateY(12px)}}
+  .lc h3{font-size:2rem;margin-bottom:8px}.lc p{font-size:1.04rem}
+  .lensa-langkah .janji{margin:22px 0 10px}
+  /* Galeri */
+  .galeri{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+  .g-logo{grid-column:span 2;grid-row:auto}
+  .g-maskot,.g-bakery{grid-column:span 1}
+  .galeri figure img{height:170px;object-fit:contain;flex:none}
+  .g-logo img{height:210px}
+  .palet{grid-template-columns:repeat(2,1fr)}
+  .palet div{min-height:84px}
+  .sub-identitas{margin-top:18px}
+  /* Menu */
+  .daftar{grid-template-columns:minmax(0,1fr)}
+  .daftar li{min-width:0}
+  .daftar .atas{flex-wrap:wrap;row-gap:0}
+  .daftar .titik{display:none}
+  .daftar .harga{margin-left:auto}
+  .kontrol .wrap{gap:10px}
+  .tab{flex:1 1 100%}
+  .cari{flex:1 1 0;min-width:0}
+  .btn-filter{display:inline-flex}
+  .kontrol .filter{display:none}
+  .kontrol.buka .filter{display:flex}
+  /* Reservasi */
+  .res-grid > *,.res-utama,.panel{min-width:0}
+}
+@media (max-width:700px){
+  /* galeri foto: geser samping */
+  .ring3d{height:auto;perspective:none;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:auto;cursor:auto;margin:20px -20px 0;padding:6px 20px 18px;scrollbar-width:none}
+  .ring3d::-webkit-scrollbar{display:none}
+  .ring-pusat{position:static;display:flex;gap:14px;width:max-content;height:auto;transform:none!important;transform-style:flat}
+  .ring-pusat figure{position:relative;flex:0 0 min(64vw,250px);height:min(78vw,310px);margin:0;transform:none;scroll-snap-align:center;backface-visibility:visible}
+  .ring-ket{margin:-6px 0 26px}
+  .hero{gap:18px}
+  #beranda{padding-top:104px}
+  .badge{width:min(236px,68%)}
+  .cincin-teks text{font-size:9px}
+}
+
+@media (max-width:640px){
+  .petameja{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .meja.tile{padding:10px 4px 8px}
+  .meja.tile .no{width:42px;height:42px;font-size:1.15rem;margin-bottom:6px}
+  .meja.tile .kursi{max-width:60px}
+  .meja.tile small{font-size:.72rem}
+  .alat-meja{gap:8px}
+}

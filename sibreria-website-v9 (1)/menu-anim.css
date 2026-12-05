@@ -1,0 +1,39 @@
+/* ===== Animasi daftar menu ===== */
+#tab{position:relative}
+.tab-pil{position:absolute;left:0;top:0;border-radius:999px;background:var(--espresso);z-index:0;pointer-events:none;box-shadow:0 6px 16px rgba(59,33,18,.25);transition:transform .55s cubic-bezier(.34,1.35,.64,1),width .55s cubic-bezier(.34,1.35,.64,1),height .3s,opacity .3s}
+.tab button{position:relative;z-index:1;transition:color .3s,border-color .3s,background .3s}
+.tab button[aria-selected="true"]{background:transparent;border-color:transparent;color:var(--krim)}
+/* masuk saat scroll */
+.js .daftar li{animation:none;opacity:0;transform:translate(var(--dx,0px),22px);transition:opacity .6s ease calc(var(--i,0) * 40ms),transform .75s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 40ms),padding .3s,background .3s}
+.js .daftar li.m{opacity:1;transform:none}
+.daftar li:nth-child(odd){--dx:-26px}.daftar li:nth-child(even){--dx:26px}
+@media(max-width:760px){.daftar li:nth-child(odd),.daftar li:nth-child(even){--dx:0px}}
+/* keluar saat ganti kategori */
+#isi.ganti .daftar li{opacity:0!important;transform:translateY(-16px)!important;transition:opacity .25s ease,transform .3s ease!important}
+#isi.ganti .banner{opacity:0;transform:scale(.98);transition:opacity .3s,transform .3s}
+/* banner */
+.banner{animation:wipe 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0 round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
+.banner h2,.banner p,.banner .rentang{animation:naikteks .9s cubic-bezier(.2,.8,.2,1) both}
+.banner h2{animation-delay:.45s}.banner p{animation-delay:.6s}.banner .rentang{animation-delay:.75s}
+@keyframes naikteks{from{opacity:0;transform:translateY(26px)}}
+/* baris */
+.daftar li{position:relative}
+.daftar li::before{content:"";position:absolute;left:-6px;top:50%;width:4px;height:0;border-radius:4px;background:var(--aksen);transform:translateY(-50%);transition:height .35s cubic-bezier(.34,1.5,.64,1)}
+.daftar li:hover::before{height:72%}
+.daftar .n{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.daftar li:hover .n{transform:translateX(6px);color:var(--aksen)}
+.daftar .titik{border-bottom:0!important;align-self:center;height:6px;min-width:16px;transform:none!important;background:radial-gradient(circle,#D9C69F 1.3px,transparent 1.8px) 0 50%/9px 6px repeat-x}
+.daftar li:hover .titik{background-image:radial-gradient(circle,var(--aksen) 1.5px,transparent 2px);animation:titik .7s linear infinite}
+@keyframes titik{to{background-position-x:9px}}
+.daftar .harga{display:inline-block;transform-origin:right center;transition:transform .35s cubic-bezier(.34,1.7,.64,1)}
+.daftar li:hover .harga{transform:scale(1.16)}
+@media (prefers-reduced-motion:reduce){.js .daftar li{opacity:1;transform:none;transition:none}.banner,.banner h2,.banner p,.banner .rentang{animation:none}.tab-pil{transition:none}}
+
+/* keterangan menu */
+.daftar li{align-items:center;padding:15px 4px}
+.daftar .isi{flex:1;min-width:0}
+.daftar .atas{display:flex;align-items:baseline;gap:10px}
+.daftar .ket{color:var(--lembut);font-size:.9rem;line-height:1.45;margin-top:3px;transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.daftar li:hover .ket{color:var(--espresso);transform:translateX(6px)}
+.daftar .andalan{align-self:center;white-space:nowrap}

@@ -1,0 +1,61 @@
+/* ===== Desain v6: kertas hangat, kedalaman, tipografi ===== */
+body{background:radial-gradient(1100px 560px at 88% -8%,rgba(242,179,61,.14),transparent 62%),radial-gradient(900px 520px at -8% 34%,rgba(79,127,39,.09),transparent 60%),#FBF4E6;background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{letter-spacing:-.025em}
+section{padding:116px 0}
+h2{font-size:clamp(2.3rem,5vw,3.7rem)}
+/* garis lengkung di bawah judul */
+.split::after{content:"";display:block;width:112px;height:14px;margin:14px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 14'%3E%3Cpath d='M2 7q9-9 18 0t18 0 18 0 18 0 18 0 18 0' fill='none' stroke='%23C9372C' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+#cerita .split::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 14'%3E%3Cpath d='M2 7q9-9 18 0t18 0 18 0 18 0 18 0 18 0' fill='none' stroke='%23F2D9A0' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lead{font-size:1.12rem;line-height:1.7}
+/* navigasi kaca */
+header.nav{background:rgba(251,244,230,.72);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);border-bottom:1px solid rgba(227,211,180,.7)}
+.menu li:last-child a:not(.aktif){background:linear-gradient(135deg,#8A4E28,#6B3A1D);color:#FBF4E6;box-shadow:0 6px 16px rgba(122,69,36,.28)}
+.menu li:last-child a:not(.aktif):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(122,69,36,.34)}
+.menu li:last-child a::after{display:none}
+.menu a.aktif{background:#3B2112}
+/* tombol */
+.tombol.utama{background:linear-gradient(135deg,#8A4E28,#6B3A1D);box-shadow:0 10px 24px rgba(122,69,36,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.tombol.utama:hover{background:linear-gradient(135deg,#3B2112,#4A2A17)}
+.tombol.garis{background:rgba(255,248,234,.6);backdrop-filter:blur(4px)}
+/* kartu */
+.kartu{border-radius:26px;background:linear-gradient(180deg,#fffaf0,#fff4e0);border-color:rgba(227,211,180,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(59,33,18,.08)}
+.kartu .foto{border-radius:18px}
+.pilar div,.galeri figure,.palet{box-shadow:0 12px 30px rgba(59,33,18,.07)}
+.pilar div{background:linear-gradient(180deg,#fffaf0,#fff4e0);border-radius:24px}
+/* cincin teks di logo hero */
+.badge{overflow:visible}
+.cincin-teks{position:absolute;inset:-8%;width:116%;height:116%;pointer-events:none;animation:putar 40s linear infinite;z-index:0}
+.cincin-teks text{font:700 9.4px var(--sans);letter-spacing:.34em;fill:#7A4524;opacity:.85}
+@keyframes putar{to{transform:rotate(360deg)}}
+.badge::after{inset:-1%}
+/* panel reservasi di beranda */
+#reservasi .wrap.kontak{position:relative;overflow:hidden;background:linear-gradient(135deg,#3B2112 0%,#5A3320 100%);border-radius:40px;padding:64px;color:#FBF4E6;box-shadow:0 30px 70px rgba(59,33,18,.3)}
+#reservasi .wrap.kontak::before{content:"";position:absolute;right:-90px;bottom:-90px;width:340px;height:340px;border-radius:50%;background:url(img/logo.png) center/78% no-repeat,#FBF4E6;opacity:.1}
+#reservasi .wrap.kontak > *{position:relative}
+#reservasi h2{color:#FBF4E6}#reservasi .split::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 14'%3E%3Cpath d='M2 7q9-9 18 0t18 0 18 0 18 0 18 0 18 0' fill='none' stroke='%23F2D9A0' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+#reservasi .lead,#reservasi .alur li{color:#E6D6BA}
+#reservasi .alur li span{background:#F2D9A0;color:#3B2112}
+#reservasi .tombol.utama{background:linear-gradient(135deg,#4F7F27,#3E6A1D)}
+#reservasi .kontak-daftar a,#reservasi .kontak-daftar div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#FBF4E6}
+#reservasi .kontak-daftar svg{fill:#F2D9A0}#reservasi .kontak-daftar small{color:#CDBBA0}
+#reservasi .kosong{color:#CDBBA0}
+@media(max-width:760px){#reservasi .wrap.kontak{padding:36px 24px;border-radius:28px}}
+/* footer baru */
+footer.foot{background:#2B170C;color:#E6D6BA;padding:80px 0 26px;margin-top:0;text-align:left;overflow:hidden;position:relative;font-size:.96rem}
+footer.foot .wrap{display:block;width:min(1120px,100% - 40px)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+.foot-brand{display:grid;gap:14px;align-content:start}
+.foot-brand .logo-baris{display:flex;align-items:center;gap:14px}
+.foot-brand img{width:70px;height:70px;object-fit:contain;background:#FBF4E6;border-radius:50%;padding:4px}
+.foot-brand b{display:block;font:700 1.4rem var(--serif);color:#FBF4E6}.foot-brand span{color:#F2D9A0}
+.foot-brand p{max-width:40ch;color:#CDBBA0}
+footer.foot h4{font:700 1.05rem var(--serif);color:#F2D9A0;margin-bottom:14px}
+footer.foot nav,footer.foot .hub{display:grid;gap:9px;align-content:start}
+footer.foot a{color:#E6D6BA;text-decoration:none;width:max-content;position:relative}
+footer.foot a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:#F2D9A0;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+footer.foot a:hover::after{transform:scaleX(1)}
+.kata-besar{font:700 clamp(3.4rem,17.5vw,15rem)/.9 var(--serif);letter-spacing:-.03em;text-align:center;margin:56px 0 8px;color:transparent;-webkit-text-stroke:1.5px rgba(242,217,160,.34);user-select:none;white-space:nowrap;transition:color .6s}
+footer.foot:hover .kata-besar{color:rgba(242,217,160,.08)}
+.foot-bawah{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#A8957C;font-size:.9rem}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:30px}footer.foot{padding-top:56px}}

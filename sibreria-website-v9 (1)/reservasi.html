@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservasi · SIBRERIA Café &amp; Bakery</title>
+<meta name="description" content="Reservasi meja, pilih nomor meja, dan pesan menu lebih dulu di SIBRERIA Café & Bakery.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="efek.css">
+<link rel="stylesheet" href="desain.css">
+<link rel="stylesheet" href="reservasi.css">
+<link rel="stylesheet" href="mobile.css">
+<style>@media(prefers-reduced-motion:reduce){.sukses circle,.sukses path{stroke-dashoffset:0!important}}</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html#beranda" aria-label="SIBRERIA, ke beranda"><img src="img/logo.png" alt="Logo SIBRERIA"><b>SIBRERIA</b></a>
+    <span class="halal" data-halal></span>
+    <nav aria-label="Menu utama">
+      <ul class="menu" id="menu">
+        <li><a href="index.html#beranda">Beranda</a></li>
+        <li><a href="index.html#cerita">Cerita</a></li>
+        <li><a href="menu.html">Produk</a></li>
+        <li><a href="index.html#galeri">Galeri</a></li>
+        <li><a href="reservasi.html" class="aktif">Reservasi</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><span></span></button>
+  </div>
+</header>
+
+<main class="lebar">
+  <div class="res-head">
+    <h1>Reservasi</h1>
+    <p>Pilih waktu, tentukan nomor meja di denah, dan pesan menu lebih dulu. Semuanya terkirim rapi lewat WhatsApp dan dikonfirmasi oleh SIBRERIA.</p>
+  </div>
+  <ol class="langkah" id="langkah">
+    <li class="on"><span>1</span>Waktu</li><li><span>2</span>Meja</li><li><span>3</span>Menu</li><li><span>4</span>Tiket</li>
+  </ol>
+  <div class="progres"><i id="bar"></i></div>
+
+  <div class="res-grid">
+    <div class="res-utama">
+      <!-- 1. WAKTU -->
+      <section class="panel on" id="p1">
+        <h2>Kapan Anda datang?</h2><p class="ket">Isi nama, pilih tanggal dan jam, lalu jumlah tamu.</p>
+        <label class="f">Nama pemesan<input type="text" id="nama" autocomplete="name" placeholder="Nama Anda"></label>
+        <div class="f">Tanggal
+          <div class="chips" id="chipTgl"></div>
+          <input class="tgl-lain" type="date" id="tgl" aria-label="Pilih tanggal lain">
+        </div>
+        <div class="f">Jam kedatangan <div class="jam-grup" id="jamGrup"></div></div>
+        <div class="f">Jumlah tamu
+          <div class="org"><button type="button" id="kurang" aria-label="Kurangi">−</button><input type="number" id="orang" min="1" max="10" value="2" aria-label="Jumlah orang"><button type="button" id="tambah" aria-label="Tambah">+</button></div>
+          <div class="orang-ikon" id="orangIkon" aria-hidden="true"></div>
+          <small class="kecil">Maksimal 10 tamu per meja. Untuk rombongan lebih besar, hubungi kami lewat WhatsApp.</small>
+        </div>
+        <label class="f">Catatan (opsional)<textarea id="catatan" placeholder="Contoh: ulang tahun, kursi bayi, dekat colokan"></textarea></label>
+        <p class="galat" id="galat1" role="alert"></p>
+        <div class="nav-tombol"><span></span><button class="tombol utama" type="button" id="lanjut1">Lanjut pilih meja</button></div>
+      </section>
+
+      <!-- 2. MEJA -->
+      <section class="panel" id="p2">
+        <h2>Pilih meja</h2><p class="ket" id="ketMeja"></p>
+        <div class="alat-meja">
+          <div class="chips" id="chipTier" role="group" aria-label="Tipe meja"></div>
+          <div class="seg" role="group" aria-label="Tampilan"><button type="button" data-lihat="denah">Denah</button><button type="button" data-lihat="daftar">Daftar</button></div>
+        </div>
+        <p class="ket-tier" id="ketTier"></p>
+        <div id="petaWadah"></div>
+        <div class="legenda" id="legenda"></div>
+        <div class="info-meja" id="infoMeja">Pilih meja untuk melanjutkan.</div>
+        <button class="tombol garis bebas" type="button" id="bebas">Serahkan pemilihan meja ke SIBRERIA</button>
+        <div class="nav-tombol"><button class="tombol garis" type="button" data-ke="1">Kembali</button><button class="tombol utama" type="button" id="lanjut2" disabled>Lanjut pilih menu</button></div>
+      </section>
+
+      <!-- 3. MENU -->
+      <section class="panel" id="p3">
+        <h2>Pesan menu lebih dulu</h2><p class="ket">Opsional. Menu siap saat Anda tiba, atau lewati dan pesan di tempat.</p>
+        <div class="tab" id="tab" role="tablist"></div>
+        <input class="cari" type="search" id="cari" placeholder="Cari menu…" aria-label="Cari menu">
+        <ul class="daftar" id="daftar"></ul>
+        <div class="ringkas-kr"><span><b data-kr-jumlah>0</b> item dipilih · subtotal</span><span data-kr-total>Rp0</span></div>
+        <div class="promo-box">
+          <h3>Punya kode promo?</h3>
+          <div class="promo-baris"><input id="kodePromo" placeholder="Masukkan kode" autocomplete="off" autocapitalize="characters" aria-label="Kode promo"><button class="tombol utama" type="button" id="pakaiPromo">Terapkan</button><button class="lnk-promo" type="button" id="lepasPromo" hidden>Lepas</button></div>
+          <p class="promo-pesan" id="promoPesan" role="status"></p>
+          <div class="promo-daftar" id="promoDaftar"></div>
+        </div>
+        <div class="nav-tombol"><button class="tombol garis" type="button" data-ke="2">Kembali</button><button class="tombol utama" type="button" id="lanjut3">Lihat tiket</button></div>
+      </section>
+
+      <!-- 4. TIKET -->
+      <section class="panel" id="p4">
+        <h2>Tiket reservasi Anda</h2><p class="ket">Periksa dulu. Setelah itu pesan dibuka di WhatsApp, tinggal tekan kirim.</p>
+        <div id="tiketWadah"></div>
+        <div class="nav-tombol"><button class="tombol garis" type="button" data-ke="3">Kembali</button><button class="tombol utama" type="button" id="kirim">Kirim lewat WhatsApp</button></div>
+        <p class="catatan-kecil">Harga adalah estimasi dan dapat berubah. Kode referensi dibuat otomatis untuk memudahkan pencarian. Reservasi sah setelah dikonfirmasi oleh SIBRERIA.</p>
+      </section>
+
+      <!-- SUKSES -->
+      <section class="panel" id="p5">
+        <div class="sukses">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><path d="M30 52l14 14 27-30"/></svg>
+          <h2>WhatsApp sudah dibuka</h2>
+          <p class="ket">Tekan kirim di WhatsApp. SIBRERIA akan membalas untuk mengonfirmasi reservasi Anda.</p>
+        </div>
+        <div id="tiketAkhir"></div>
+        <div class="nav-tombol" style="justify-content:center"><button class="tombol garis" type="button" id="ulang">Buat reservasi baru</button><a class="tombol utama" href="index.html">Kembali ke beranda</a></div>
+      </section>
+    </div>
+
+    <aside class="res-sisi" aria-label="Ringkasan reservasi">
+      <div class="sisi-kartu">
+        <h3>Ringkasan</h3>
+        <dl id="sisiDl"></dl>
+        <div class="sisi-promo" id="sisiPromo"></div>
+        <div class="sisi-kr"><span><b data-kr-jumlah>0</b> menu dipesan</span><b id="sisiTotal">Rp0</b></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer></footer>
+
+<script src="config.js"></script>
+<script src="menu-data.js"></script>
+<script src="promo-data.js"></script>
+<script src="promo.js"></script>
+<script src="meja-data.js"></script>
+<script src="keranjang.js"></script>
+<script src="halal.js"></script>
+<script>
+/* ============ PENGATURAN (contoh, ubah sesuai kafe) ============ */
+const JAM = {buka:"09:00", tutup:"21:00", langkah:30};
+const MAKS_TAMU = 10;
+/* Data meja dan tipe (30 meja: 70% Regular, 20% VIP, 10% Bisnis) ada di meja-data.js */
+
+const $ = id => document.getElementById(id);
+const S = {nama:"",tgl:"",jam:"",orang:2,catatan:"",meja:null,kode:"",promo:"",tier:"Semua",lihat:innerWidth < 760 ? "daftar" : "denah"};
+let langkah = 1;
+const iso = d => d.toLocaleDateString("sv-SE");
+const hariIni = iso(new Date());
+const NAMA_HARI = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+
+function ke(n){
+  const mundur = n < langkah; langkah = n;
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
+  $("p"+n).classList.toggle("mundur", mundur); $("p"+n).classList.add("on");
+  document.querySelectorAll("#langkah li").forEach((li,i) => { li.classList.toggle("on", i+1===Math.min(n,4)); li.classList.toggle("ok", i+1<n); });
+  $("bar").style.width = (Math.min(n,4)*25) + "%";
+  if (n===2) peta(); if (n===3) tampilMenu(); if (n===4) tiket();
+  scrollTo({top:0,behavior:"smooth"});
+  if (n===5 && window.SIBFX) setTimeout(SIBFX.confetti, 350);
+}
+document.querySelectorAll("[data-ke]").forEach(b => b.addEventListener("click", () => ke(+b.dataset.ke)));
+
+const tglPanjang = t => new Date(t + "T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const mejaObj = () => MEJA.find(x => x.no === S.meja);
+const tipeBebas = () => S.tier === "Semua" ? "Regular" : S.tier;
+const mejaTeks = () => { if (S.meja === "bebas") return `Diatur SIBRERIA (${tipeBebas()})`; const m = mejaObj(); return m ? `Meja ${m.no} · ${m.tipe} · ${m.area} · ${m.kap} kursi` : ""; };
+function sisi(){
+  const baris = [["Nama",S.nama],["Tanggal",S.tgl && tglPanjang(S.tgl)],["Jam",S.jam],["Tamu",S.orang+" orang"],["Meja",mejaTeks()]];
+  $("sisiDl").innerHTML = baris.map(([a,b]) => `<div><dt>${a}</dt><dd class="${b?"":"kosong"}">${b ? esc(b) : "belum dipilih"}</dd></div>`).join("");
+}
+document.addEventListener("kr", sisi);
+
+/* ---------- 1. waktu ---------- */
+function chipTanggal(){
+  const h = [];
+  for (let i=0;i<3;i++){ const d = new Date(); d.setDate(d.getDate()+i); const v = iso(d);
+    h.push(`<button type="button" class="chip${S.tgl===v?" on":""}" data-v="${v}">${["Hari ini","Besok","Lusa"][i]}<small>${NAMA_HARI[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}</small></button>`); }
+  $("chipTgl").innerHTML = h.join("");
+}
+function slotJam(){
+  const [bh,bm] = JAM.buka.split(":").map(Number), [th,tm] = JAM.tutup.split(":").map(Number), out = [];
+  for (let m = bh*60+bm; m <= th*60+tm; m += JAM.langkah) out.push(m);
+  return out;
+}
+function renderJam(){
+  const sekarang = new Date(), menit = sekarang.getHours()*60+sekarang.getMinutes()+30, hari = S.tgl === hariIni;
+  const grup = {Pagi:[],Siang:[],Sore:[],Malam:[]};
+  slotJam().forEach(m => { const g = m < 660 ? "Pagi" : m < 900 ? "Siang" : m < 1080 ? "Sore" : "Malam"; grup[g].push(m); });
+  $("jamGrup").innerHTML = Object.entries(grup).filter(([,a]) => a.length).map(([n,a]) => `<div><h4>${n}</h4><div class="chips">${a.map(m => { const t = String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); return `<button type="button" class="chip${S.jam===t?" on":""}" data-v="${t}" ${hari && m < menit ? "disabled" : ""}>${t}</button>`; }).join("")}</div></div>`).join("");
+  if (S.jam && hari){ const [h,mm] = S.jam.split(":").map(Number); if (h*60+mm < menit) S.jam = ""; }
+}
+function ikonOrang(){
+  const n = S.orang, el = $("orangIkon"), ada = el.children.length;
+  const svg = '<svg viewBox="0 0 26 34"><circle cx="13" cy="8" r="6"/><path d="M2 32c0-9 4-14 11-14s11 5 11 14z"/></svg>';
+  if (n > ada) el.insertAdjacentHTML("beforeend", svg.repeat(n-ada)); else while (el.children.length > n) el.lastChild.remove();
+}
+$("chipTgl").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; S.tgl = b.dataset.v; $("tgl").value = S.tgl; chipTanggal(); renderJam(); sisi(); };
+$("tgl").min = hariIni;
+$("tgl").onchange = e => { S.tgl = e.target.value; chipTanggal(); renderJam(); sisi(); };
+$("jamGrup").onclick = e => { const b = e.target.closest(".chip"); if (!b || b.disabled) return; S.jam = b.dataset.v; renderJam(); sisi(); };
+$("nama").oninput = e => { S.nama = e.target.value.trim(); sisi(); };
+$("catatan").oninput = e => S.catatan = e.target.value.trim();
+const setOrang = n => { S.orang = Math.max(1, Math.min(MAKS_TAMU, n)); $("orang").value = S.orang; ikonOrang(); sisi(); };
+$("kurang").onclick = () => setOrang(S.orang-1); $("tambah").onclick = () => setOrang(S.orang+1);
+$("orang").onchange = e => setOrang(+e.target.value || 1);
+$("lanjut1").onclick = () => {
+  let pesan = ""; if (!S.nama) pesan = "Nama pemesan belum diisi."; else if (!S.tgl) pesan = "Pilih tanggal kedatangan."; else if (!S.jam) pesan = "Pilih jam kedatangan.";
+  $("galat1").textContent = pesan;
+  if (pesan){ const p = $("p1"); p.classList.remove("goyang"); void p.offsetWidth; p.classList.add("goyang"); if (!S.nama) $("nama").focus(); return; }
+  const m = mejaObj(); if (S.meja !== "bebas" && m && m.kap < S.orang) S.meja = null;
+  ke(2);
+};
+
+/* ---------- 2. meja: denah atau daftar, dengan tipe ---------- */
+const jumlahTier = t => MEJA.filter(m => t === "Semua" || m.tipe === t).length;
+const kursi = (x,y) => `<rect class="kr" x="${x-8}" y="${y-8}" width="16" height="16" rx="5"/>`;
+function cocok(m){ return S.tier === "Semua" || m.tipe === S.tier; }
+function gMeja(m){
+  const {no,kap,x,y} = m, t = TIER[m.tipe], mati = m.kap < S.orang || !cocok(m), pilih = S.meja === no; let bentuk, k = "";
+  if (kap <= 2){ bentuk = `<circle class="top" cx="${x}" cy="${y}" r="23"/>`; k = kursi(x,y-35)+kursi(x,y+35); }
+  else { const w = kap===4 ? 64 : kap===6 ? 96 : kap===8 ? 128 : 160, n = kap/2; bentuk = `<rect class="top" x="${x-w/2}" y="${y-24}" width="${w}" height="48" rx="12"/>`;
+    for (let i=0;i<n;i++){ const cx = x-w/2+(w/n)*(i+.5); k += kursi(cx,y-36)+kursi(cx,y+36); } }
+  return `<g class="mj${pilih?" pilih":""}${mati?" mati":""}" style="--f:${t.fill};--s:${t.warna};--k:${t.kursi}" data-no="${no}" tabindex="${mati?-1:0}" role="button" aria-label="Meja ${no}, ${m.tipe}, ${m.area}, ${kap} kursi${mati?", tidak tersedia untuk pilihan ini":""}" aria-pressed="${pilih}">${k}${bentuk}<text x="${x}" y="${y+6}" text-anchor="middle">${no}</text></g>`;
+}
+function svgDenah(){
+  const dekor = `<rect class="lantai" x="14" y="14" width="580" height="700" rx="26"/><rect class="teras" x="612" y="14" width="274" height="700" rx="26"/>
+    <rect class="zona zb" x="30" y="84" width="548" height="100" rx="16"/><rect class="zona zv" x="30" y="226" width="548" height="112" rx="16"/><rect class="zona zv" x="630" y="92" width="240" height="218" rx="16"/>
+    <rect class="jdl" x="60" y="10" width="76" height="9" rx="4"/><rect class="jdl" x="210" y="10" width="76" height="9" rx="4"/><rect class="jdl" x="360" y="10" width="76" height="9" rx="4"/>
+    <rect class="kasir" x="440" y="28" width="140" height="44" rx="12"/><text class="lab2" x="510" y="55" text-anchor="middle">Kasir &amp; Bakery</text>
+    <rect class="pintu" x="420" y="708" width="92" height="12" rx="6"/><text class="lab2" x="466" y="740" text-anchor="middle">Pintu masuk</text>
+    <text class="lab" x="36" y="56">INDOOR</text><text class="lab2" x="40" y="179">Area Bisnis</text><text class="lab2" x="40" y="331">Area VIP</text>
+    <text class="lab" x="634" y="56">OUTDOOR</text><text class="lab2" x="640" y="303">Area VIP</text>
+    <circle class="tanaman" cx="858" cy="46" r="14"/><circle class="tanaman" cx="636" cy="690" r="13"/><circle class="tanaman" cx="868" cy="330" r="10"/>`;
+  return `<div class="denah-bungkus"><svg class="denah" id="denah" viewBox="0 0 900 760" role="group" aria-label="Denah 30 meja SIBRERIA">${dekor}${MEJA.map(gMeja).join("")}</svg></div>`;
+}
+function tileMeja(m){
+  const t = TIER[m.tipe], mati = m.kap < S.orang || !cocok(m), pilih = S.meja === m.no;
+  return `<button type="button" class="meja tile${pilih?" pilih":""}" style="--s:${t.warna};--f:${t.fill}" data-no="${m.no}" ${mati?"disabled":""} aria-pressed="${pilih}" aria-label="Meja ${m.no}, ${m.tipe}, ${m.area}, ${m.kap} kursi"><span class="no">${m.no}</span><span class="tag" style="background:${t.warna}">${m.tipe}</span><span class="kursi">${"<i></i>".repeat(Math.min(m.kap,10))}</span><small>${m.kap} kursi</small></button>`;
+}
+function daftarMeja(){
+  return ["Indoor","Outdoor"].map(a => `<div class="area"><h3>${a}</h3><div class="petameja">${MEJA.filter(m => m.area === a).map(tileMeja).join("")}</div></div>`).join("");
+}
+function peta(){
+  $("ketMeja").textContent = `Untuk ${S.orang} orang. Meja dengan kursi kurang dari jumlah tamu tidak bisa dipilih.`;
+  $("chipTier").innerHTML = ["Semua","Regular","VIP","Bisnis"].map(t => `<button type="button" class="chip${S.tier===t?" on":""}" data-t="${t}">${t}<small>${jumlahTier(t)} meja</small></button>`).join("");
+  $("ketTier").textContent = S.tier === "Semua" ? "Regular 70% (21 meja), VIP 20% (6 meja), Bisnis 10% (3 meja). Pilih tipe untuk menyaring." : `${S.tier}: ${TIER[S.tier].ket}`;
+  document.querySelectorAll("[data-lihat]").forEach(b => b.classList.toggle("on", b.dataset.lihat === S.lihat));
+  $("petaWadah").innerHTML = S.lihat === "denah" ? svgDenah() : daftarMeja();
+  $("legenda").innerHTML = Object.entries(TIER).map(([n,t]) => `<span><i style="border-color:${t.warna};background:${t.fill}"></i>${n}</span>`).join("") + `<span><i class="p"></i>Dipilih</span><span><i class="m"></i>Tidak tersedia</span>`;
+  $("lanjut2").disabled = S.meja === null;
+  $("bebas").classList.toggle("on", S.meja === "bebas");
+  $("infoMeja").textContent = S.meja === null ? "Pilih meja untuk melanjutkan." : S.meja === "bebas" ? `SIBRERIA akan mengatur meja ${tipeBebas()} terbaik untuk Anda.` : "Dipilih: " + mejaTeks();
+  sisi();
+}
+function pilihMeja(el){ if (!el || el.classList.contains("mati") || el.disabled) return; S.meja = +el.dataset.no; peta(); }
+$("petaWadah").addEventListener("click", e => pilihMeja(e.target.closest(".mj, .tile")));
+$("petaWadah").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".mj")){ e.preventDefault(); pilihMeja(e.target.closest(".mj")); } });
+$("chipTier").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; S.tier = b.dataset.t; const m = mejaObj(); if (m && !cocok(m)) S.meja = null; peta(); };
+document.querySelectorAll("[data-lihat]").forEach(b => b.onclick = () => { S.lihat = b.dataset.lihat; peta(); });
+$("bebas").onclick = () => { S.meja = "bebas"; peta(); };
+$("lanjut2").onclick = () => ke(3);
+
+/* ---------- kode promo ---------- */
+const hasilPromo = () => S.promo ? PromoKit.hitung(PromoKit.cari(S.promo), KR.daftar()) : null;
+const potongan = () => { const h = hasilPromo(); return h && h.ok ? h.diskon : 0; };
+const totalAkhir = () => Math.max(0, KR.total() - potongan());
+function promoUI(){
+  const h = hasilPromo(), el = $("promoPesan");
+  $("lepasPromo").hidden = !S.promo;
+  el.className = "promo-pesan" + (h ? (h.ok ? " ok" : " tunggu") : "");
+  el.textContent = h ? h.pesan : "";
+  $("sisiTotal").textContent = rp(totalAkhir());
+  $("sisiPromo").innerHTML = h && h.ok ? `<div><span>Subtotal</span><b>${rp(KR.total())}</b></div><div class="hemat"><span>Promo ${esc(S.promo)}</span><b>−${rp(h.diskon)}</b></div>` : "";
+  $("promoDaftar").innerHTML = PromoKit.publik().map(p => `<button type="button" class="promo-kartu${S.promo === p.kode ? " on" : ""}" data-kode="${esc(p.kode)}"><b>${esc(p.kode)}</b><span>${esc(p.ket)}</span><small>${esc(PromoKit.syarat(p))}</small></button>`).join("");
+}
+function terapkanPromo(kode){
+  const k = (kode || "").trim(); if (!k){ S.promo = ""; $("promoPesan").textContent = "Masukkan kode promo dulu."; $("promoPesan").className = "promo-pesan tunggu"; return; }
+  const p = PromoKit.cari(k);
+  if (!p){ S.promo = ""; promoUI(); $("promoPesan").textContent = "Kode promo tidak ditemukan. Periksa penulisan kodenya."; $("promoPesan").className = "promo-pesan galat"; return; }
+  S.promo = p.kode; $("kodePromo").value = p.kode; promoUI(); sisi();
+}
+$("pakaiPromo").onclick = () => terapkanPromo($("kodePromo").value);
+$("kodePromo").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); terapkanPromo($("kodePromo").value); } });
+$("lepasPromo").onclick = () => { S.promo = ""; $("kodePromo").value = ""; promoUI(); };
+$("promoDaftar").addEventListener("click", e => { const b = e.target.closest(".promo-kartu"); if (b) terapkanPromo(b.dataset.kode); });
+document.addEventListener("kr", promoUI);
+
+/* ---------- 3. menu ---------- */
+let kat = "kopi";
+$("tab").innerHTML = URUT.map(k => `<button type="button" role="tab" data-k="${k}" aria-selected="false">${MENU[k].judul}</button>`).join("");
+function tampilMenu(){
+  const q = $("cari").value.trim().toLowerCase();
+  $("tab").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", !q && b.dataset.k===kat));
+  const list = q ? URUT.flatMap(k => SEMUA[k]).filter(m => (m.nama+" "+m.desk).toLowerCase().includes(q)) : SEMUA[kat];
+  $("daftar").innerHTML = list.length ? list.map((m,i) => `<li style="animation-delay:${Math.min(i,12)*30}ms"><div class="isi"><div class="atas"><span class="n">${esc(m.nama)}</span>${m.andalan?'<span class="andalan">Andalan</span>':""}<span class="titik"></span><span class="harga">${rp(m.h)}</span></div><p class="ket">${esc(m.desk)}</p></div>${KR.step(m.nama)}</li>`).join("") : `<li>Tidak ada menu dengan kata itu.</li>`;
+}
+$("tab").onclick = e => { const b = e.target.closest("button"); if (!b) return; kat = b.dataset.k; $("cari").value = ""; tampilMenu(); };
+$("cari").oninput = tampilMenu;
+$("lanjut3").onclick = () => ke(4);
+
+/* ---------- 4. tiket ---------- */
+function kodeRef(){ if (!S.kode){ const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; S.kode = "SBR-" + S.tgl.slice(5).replace("-","") + "-" + Array.from({length:3},() => a[Math.random()*a.length|0]).join(""); } return S.kode; }
+function mejaBaris(){
+  if (S.meja === "bebas") return [["Meja","Diatur SIBRERIA"],["Tipe meja",tipeBebas()]];
+  const m = mejaObj(); return [["Meja","No. " + m.no],["Tipe meja",`${m.tipe} (${m.area}, ${m.kap} kursi)`]];
+}
+function htmlTiket(){
+  const d = KR.daftar();
+  const baris = [["Nama",S.nama],["Tanggal",tglPanjang(S.tgl)],["Jam",S.jam],["Tamu",S.orang+" orang"],...mejaBaris()]; if (S.catatan) baris.push(["Catatan",S.catatan]);
+  return `<div class="tiket"><div class="t-atas"><img src="img/logo.png" alt=""><div><b>SIBRERIA Café &amp; Bakery</b><span>Tiket reservasi</span></div><em>${kodeRef()}</em></div>
+    <div class="t-isi"><dl>${baris.map(([a,b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>
+    <div class="t-garis"></div>
+    <div class="t-isi"><h4 style="margin-top:0">Pesanan menu</h4><ul class="pesan-list">${d.length ? d.map(m => `<li><span>${m.q}× ${esc(m.nama)}</span><span>${rp(m.q*m.h)}</span></li>`).join("") : "<li><span>Belum ada menu dipilih (pesan di tempat)</span><span></span></li>"}</ul>
+    ${potongan() ? `<div class="t-sub"><span>Subtotal</span><span>${rp(KR.total())}</span></div><div class="t-sub hemat"><span>Promo ${esc(S.promo)}</span><span>−${rp(potongan())}</span></div>` : ""}<div class="t-total"><span>Estimasi total</span><span>${rp(totalAkhir())}</span></div></div></div>`;
+}
+function tiket(){ $("tiketWadah").innerHTML = htmlTiket(); }
+/* Format pesan ini dibaca oleh pendataan.html. Jangan ubah label barisnya. */
+function pesanWA(){
+  const d = KR.daftar(), mb = mejaBaris();
+  let t = `Halo SIBRERIA, saya ingin reservasi.\nKode referensi: ${kodeRef()}\nNama: ${S.nama}\nTanggal: ${tglPanjang(S.tgl)}\nJam: ${S.jam}\nJumlah tamu: ${S.orang}\nMeja: ${mb[0][1]}\nTipe meja: ${mb[1][1]}`;
+  t += d.length ? `\n\nPesanan menu:\n` + d.map(m => `- ${m.q}x ${m.nama} (${rp(m.q*m.h)})`).join("\n") + (potongan() ? `\nSubtotal: ${rp(KR.total())}\nKode promo: ${S.promo}\nPotongan promo: -${rp(potongan())}` : "") + `\nEstimasi total: ${rp(totalAkhir())}` : `\n\nPesanan menu: pesan di tempat\nEstimasi total: Rp0`;
+  if (S.catatan) t += `\n\nCatatan: ${S.catatan}`;
+  return t;
+}
+$("kirim").onclick = () => {
+  if (!KONTAK.whatsapp){ alert("Nomor WhatsApp belum diisi di config.js."); return; }
+  const teks = pesanWA();
+  try { const h = JSON.parse(localStorage.getItem("sibreria-riwayat") || "[]"); h.unshift({kode:S.kode, waktu:new Date().toISOString(), pesan:teks}); localStorage.setItem("sibreria-riwayat", JSON.stringify(h.slice(0,20))); } catch (e) {}
+  window.open(KONTAK.whatsapp + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
+  $("tiketAkhir").innerHTML = htmlTiket(); ke(5);
+};
+$("ulang").onclick = () => { KR.kosongkan(); Object.assign(S,{nama:"",tgl:"",jam:"",orang:2,catatan:"",meja:null,kode:"",promo:"",tier:"Semua"}); $("kodePromo").value = ""; promoUI(); $("nama").value = ""; $("tgl").value = ""; $("catatan").value = ""; setOrang(2); chipTanggal(); renderJam(); sisi(); ke(1); };
+
+/* menu mobile + awal */
+const burger = $("burger"), menu = $("menu");
+burger.onclick = () => { const b = menu.classList.toggle("buka"); burger.setAttribute("aria-expanded", b); };
+promoUI(); S.tgl = hariIni; $("tgl").value = hariIni; chipTanggal(); renderJam(); ikonOrang(); sisi(); KR.segar();
+</script>
+<script src="footer.js"></script>
+<script src="anim.js"></script>
+<script src="efek.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ===== Efek interaktif ===== */
+.kursor{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:40;background:radial-gradient(circle,rgba(201,55,44,.10),rgba(242,179,61,.08) 40%,transparent 68%);opacity:0;transition:opacity .4s;mix-blend-mode:multiply}
+.kursor.on{opacity:1}
+.tombol{translate:var(--mx,0px) var(--my,0px);transition:translate .25s ease,transform .2s,background .2s}
+.kartu,.galeri figure{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .35s}
+.kartu:hover,.galeri figure:hover{transform:perspective(800px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.kartu{position:relative}
+.kartu::after,.galeri figure::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.5),transparent 45%);opacity:0;transition:opacity .3s}
+.galeri figure{position:relative}
+.kartu:hover::after,.galeri figure:hover::after{opacity:.55}
+.badge{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.terbang{position:fixed;z-index:300;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9372C,#7A4524);box-shadow:0 0 0 4px rgba(201,55,44,.2);pointer-events:none}
+.bump{animation:bump .45s}
+@keyframes bump{40%{scale:1.12}}
+.confetti{position:fixed;inset:0;z-index:300;pointer-events:none}
+.daftar li{position:relative;transition:padding .3s,background .3s}
+.daftar li:hover{background:linear-gradient(90deg,rgba(122,69,36,.09),transparent);padding-left:12px}
+.meja.pilih{animation:pop .4s,ping .9s}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(79,127,39,.55)}to{box-shadow:0 0 0 22px rgba(79,127,39,0)}}
+.panel.mundur.on{animation-name:geserbalik}
+@keyframes geserbalik{from{opacity:0;transform:translateX(-26px)}}
+.langkah li span{position:relative}
+.langkah li.ok span::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--daun);opacity:0;animation:ping2 .8s}
+@keyframes ping2{from{opacity:.8;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.kursor,.confetti,.terbang{display:none}}
+@media (pointer:coarse){.kursor{display:none}}
+
+/* ================= VERSI 4 ================= */
+.partikel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.melayang{display:none}
+/* Huruf hero kinetik */
+.hero h1 .l{display:inline-block;transition:translate .3s cubic-bezier(.2,.8,.2,1),scale .3s,rotate .3s}
+/* Showcase produk menyamping */
+#produk.pin{padding:96px 0 0}
+.hs:not(.aktif) .hs-jalur{width:min(1120px,100% - 40px);margin:34px auto 0}
+.hs:not(.aktif) .hs-kepala{margin-bottom:0}
+.hs-progres{display:none;height:4px;background:#E3D3B4;border-radius:4px;width:min(1120px,100% - 48px);margin:0 auto 22px}
+.hs-progres i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#7A4524,#4F7F27);border-radius:4px}
+.hs.aktif .hs-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden;padding-top:74px}
+.hs.aktif .produk{display:flex;gap:26px;width:max-content;padding:0 max(24px,calc((100vw - 1120px)/2));margin:0;will-change:transform}
+.hs.aktif .kartu{flex:none;width:350px}
+.hs.aktif .kartu .foto{aspect-ratio:4/3}
+.hs.aktif .hs-progres{display:block}
+/* Kamera logo */
+.lensa-grid{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:70px;align-items:start;margin-top:36px}
+.lensa-kolom{position:sticky;top:104px;text-align:center}
+.lensa{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#FBF4E6;box-shadow:0 0 0 10px rgba(242,217,160,.18),0 0 0 11px rgba(242,217,160,.55),0 30px 70px rgba(0,0,0,.5)}
+.lensa img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.65,0,.2,1)}
+.lensa-ket{margin-top:20px;font:700 1.35rem var(--serif);color:#F2D9A0;letter-spacing:.05em}
+.lc{min-height:64vh;display:flex;flex-direction:column;justify-content:center;opacity:.2;transform:translateX(26px);transition:opacity .6s,transform .6s}
+.lc.aktif{opacity:1;transform:none}
+.lc h3{font-size:clamp(2.2rem,5vw,3.6rem);color:#F2D9A0;margin-bottom:14px}
+.lc p{font-size:1.2rem;max-width:44ch;color:#E6D6BA}
+.lensa-langkah .janji{margin:10px 0 40px}
+@media(max-width:960px){
+  .lensa-grid{grid-template-columns:1fr;gap:0}
+  .lensa-kolom{top:72px;z-index:5;background:#3B2112;padding:10px 0 12px}
+  .lensa{width:min(210px,56vw);margin:0 auto}
+  .lensa-ket{margin-top:10px;font-size:1.1rem}
+  .lc{min-height:46vh}
+}
+/* Cincin foto 3D */
+.ring3d{position:relative;height:440px;perspective:1500px;margin:34px 0 4px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring3d.tarik{cursor:grabbing}
+.ring-pusat{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;--rad:360px}
+.ring-pusat figure{position:absolute;width:240px;height:320px;margin:-160px 0 0 -120px;border-radius:22px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 10px 24px rgba(59,33,18,.22);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i) * 51.4286deg)) translateZ(var(--rad))}
+.ring-pusat img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring-pusat figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(35,18,8,.78));color:#fff;font:700 1.15rem var(--serif)}
+.ring-ket{text-align:center;color:#6B5240;font-size:.92rem;margin-bottom:40px}
+.sub-identitas{font-size:1.5rem;margin:6px 0 4px;color:#7A4524}
+@media(max-width:700px){.ring3d{height:330px}.ring-pusat{--rad:230px}.ring-pusat figure{width:160px;height:215px;margin:-108px 0 0 -80px}}
+@media (prefers-reduced-motion:reduce){.lensa img{transition:none}}
+.ring3d{overflow:hidden}
+#galeri{overflow-x:clip}
+main{overflow-x:clip}
+
+/* showcase produk: efek coverflow */
+.hs.aktif .kartu,.hs.aktif .kartu:hover{will-change:transform,opacity;transition:transform .25s ease-out,box-shadow .35s}
+.hs.aktif .kartu{transform:perspective(900px) scale(var(--sc,1)) rotateY(calc(var(--ry,0deg) + var(--rj,0deg))) rotateX(var(--rx,0deg))}
+.hs.aktif .kartu:hover{transform:perspective(900px) translateY(-8px) scale(var(--sc,1)) rotateY(calc(var(--ry,0deg) + var(--rj,0deg))) rotateX(var(--rx,0deg))}
+.hs.aktif .kartu .foto img,.hs.aktif .kartu:hover .foto img{transform:scale(1.2) translateX(var(--px,0px));transition:none}
